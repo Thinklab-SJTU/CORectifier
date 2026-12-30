@@ -48,14 +48,14 @@ From the repository root, download the 12 checkpoints and the test files used. T
 ## 🚀 Evaluate
 
 ### Supported settings
-| Paper table | Task | Size | Instances per size | Augmentation factors | Post-processing |
-| --- | --- | --- | --- | --- | --- |
-| 1 | TSP | 50, 100, 500 | 1,280 / 1,280 / 128 | 1, 16, 128 | 2-opt |
-| 3 | CVRP | 50, 100 | 10,000 | 1, 16 | Classic local search |
-| 3 | CVRP | 200, 500 | 100 | 1, 16, 128 | Classic local search |
-| 6 | ATSP | 50, 100 | 2,500 | 1, 16, 128 | 2-opt |
-| 6 | ATSP | 200 | 100 | 1, 128 | 2-opt |
-| 6 | ATSP | 500 | 100 | 1, 64 | 2-opt |
+| Task | Size | Instances per size | Augmentation factors | Post-processing |
+| --- | --- | --- | --- | --- |
+| TSP | 50, 100, 500 | 1,280 / 1,280 / 128 | 1, 16, 128 | 2-opt |
+| CVRP | 50, 100 | 10,000 | 1, 16 | Classic local search |
+| CVRP | 200, 500 | 100 | 1, 16, 128 | Classic local search |
+| ATSP | 50, 100 | 2,500 | 1, 16, 128 | 2-opt |
+| ATSP | 200 | 100 | 1, 128 | 2-opt |
+| ATSP | 500 | 100 | 1, 64 | 2-opt |
 
 ### Commands
 ```bash
