@@ -25,8 +25,8 @@ from CVRPTester import CVRPTester as Tester
 
 ##########################################################################################
 # parameters
-TEST_DATA = ('CVRP', 'uniform', 50)
-TEST_DIR = '../data/test/CVRPLIB'
+TEST_DATA = ('CVRP', 'uniform', 100)
+TEST_DIR = '../data/test/cvrp/cvrplib'
 NUM_AUG = 16
 USE_LS = True
 
@@ -39,10 +39,7 @@ for file in sorted(os.listdir(TEST_DIR)):
     TEST_PATH_LIST.append(test_txt)
     TEST_NODE_CNT_LIST.append(int(num_nodes))
 
-WEIGHT_DICT = {('CVRP', 'uniform', 50): '../weights/cvrp50.pt',
- ('CVRP', 'uniform', 100): '../weights/cvrp100_cvrplib.pt',
- ('CVRP', 'uniform', 200): '../weights/cvrp200.pt',
- ('CVRP', 'uniform', 500): '../weights/cvrp500.pt'}
+WEIGHT_PATH = '../weights/cvrp/cvrp100_cvrplib.pt'
 
 
 env_params = {
@@ -66,7 +63,7 @@ tester_params = {
     'use_cuda': USE_CUDA,
     'cuda_device_num': CUDA_DEVICE_NUM,
     'use_ls': USE_LS,
-    'model_load': WEIGHT_DICT[TEST_DATA],
+    'model_load': WEIGHT_PATH,
     'test_file': None,
     'aug_factor': NUM_AUG,
     'num_instances': 1,
@@ -115,7 +112,7 @@ def _print_config():
     print("[Test Config] Dataset:", TEST_DATA)
     print("[Test Config] N_Aug:", NUM_AUG)
     print("[Test Config] Local Search:", USE_LS)
-    print("[Test Config] Weight:", WEIGHT_DICT[TEST_DATA])
+    print("[Test Config] Weight:", WEIGHT_PATH)
 
 ##########################################################################################
 

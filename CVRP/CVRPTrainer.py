@@ -92,11 +92,13 @@ class CVRPTrainer:
         if model_load["enable"]:
             checkpoint_fullname = model_load["path"]
             checkpoint = torch.load(checkpoint_fullname, map_location=device)
-            self.model.load_state_dict(checkpoint["model_state_dict"])
-            self.start_epoch = 1 + model_load["epoch"]
-            self.result_log.set_raw_data(checkpoint["result_log"])
-            self.optimizer.load_state_dict(checkpoint["optimizer_state_dict"])
-            self.scheduler.last_epoch = model_load["epoch"]-1
+            self.model.load_state_dict(checkpoint.get("model_state_dict", checkpoint))
+            # The public weights only initialize the model. Local checkpoints can resume training.
+            if "model_state_dict" in checkpoint:
+                self.start_epoch = 1 + model_load["epoch"]
+                self.result_log.set_raw_data(checkpoint["result_log"])
+                self.optimizer.load_state_dict(checkpoint["optimizer_state_dict"])
+                self.scheduler.last_epoch = model_load["epoch"]-1
             self.logger.info("Saved Model Loaded !!")
 
         # utility

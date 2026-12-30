@@ -83,8 +83,9 @@ class ATSPTrainer:
         if model_load["enable"]:
             checkpoint_fullname = model_load["path"]
             checkpoint = torch.load(checkpoint_fullname, map_location=device)
-            self.model.load_state_dict(checkpoint["model_state_dict"])
-            if not model_load["only_weight"]:
+            self.model.load_state_dict(checkpoint.get("model_state_dict", checkpoint))
+            # The public weights only initialize the model. Local checkpoints can resume training.
+            if "model_state_dict" in checkpoint and not model_load["only_weight"]:
                 self.start_epoch = 1 + model_load["epoch"]
                 self.result_log.set_raw_data(checkpoint["result_log"])
                 self.optimizer.load_state_dict(checkpoint["optimizer_state_dict"])
@@ -250,7 +251,6 @@ class ATSPTrainer:
             self.rect_level = int(self.env.node_cnt * random.uniform(*self.rect_range))
         global_act_mask = torch.zeros(batch_size * self.env.pomo_size, self.env.node_cnt).bool()
         global_act_mask[:, :self.rect_level] = True
-        global_act_mask.roll(random.randint(0, self.env.node_cnt - 1), dims=1)
         # shape: (batch * pomo, node)
 
         rectify_mask_instance = torch.rand(batch_size * self.env.pomo_size) < self.instance_prob if state.ref_tours is not None else None

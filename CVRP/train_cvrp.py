@@ -30,10 +30,10 @@ TRAIN_FOLDER_DICT = {
 }
 
 VAL_PATH_DICT = {
-    ("CVRP", "uniform", 50): "../data/test/CVRP/cvrp50_hgs-1s_10.366.txt",
-    ("CVRP", "uniform", 100): "../data/test/CVRP/cvrp100_hgs-20s_15.563.txt",
-    ("CVRP", "uniform", 200): "../data/test/CVRP/cvrp200_hgs-60s_19.630.txt",
-    ("CVRP", "uniform", 500): "../data/test/CVRP/cvrp500_hgs-300s_37.154.txt",
+    ("CVRP", "uniform", 50): "../data/test/cvrp/cvrp50_hgs-1s_10.366.txt",
+    ("CVRP", "uniform", 100): "../data/test/cvrp/cvrp100_hgs-20s_15.563.txt",
+    ("CVRP", "uniform", 200): "../data/test/cvrp/cvrp200_hgs-60s_19.630.txt",
+    ("CVRP", "uniform", 500): "../data/test/cvrp/cvrp500_hgs-360s_37.154.txt",
 }
 
 
@@ -60,10 +60,10 @@ warnings.filterwarnings("ignore")
 ##########################################################################################
 # parameters
 
-WEIGHT_DICT = {('CVRP', 'uniform', 50): '../weights/cvrp50.pt',
- ('CVRP', 'uniform', 100): '../weights/cvrp100.pt',
- ('CVRP', 'uniform', 200): '../weights/cvrp200.pt',
- ('CVRP', 'uniform', 500): '../weights/cvrp500.pt'}
+WEIGHT_DICT = {('CVRP', 'uniform', 50): '../weights/cvrp/cvrp50.pt',
+ ('CVRP', 'uniform', 100): '../weights/cvrp/cvrp100.pt',
+ ('CVRP', 'uniform', 200): '../weights/cvrp/cvrp200.pt',
+ ('CVRP', 'uniform', 500): '../weights/cvrp/cvrp500.pt'}
 
 env_params = {
     'pomo_size': min(NODES_NUM, 200) if not USE_IL else 1,

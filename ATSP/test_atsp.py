@@ -31,16 +31,16 @@ NODES_NUM = TEST_DATA[-1]
 NUM_AUG = 16
 USE_TWO_OPT = True
 
-WEIGHT_DICT = {('ATSP', 'uniform', 50): '../weights/atsp50.pt',
- ('ATSP', 'uniform', 100): '../weights/atsp100.pt',
- ('ATSP', 'uniform', 200): '../weights/atsp200.pt',
- ('ATSP', 'uniform', 500): '../weights/atsp500.pt'}
+WEIGHT_DICT = {('ATSP', 'uniform', 50): '../weights/atsp/atsp50.pt',
+ ('ATSP', 'uniform', 100): '../weights/atsp/atsp100.pt',
+ ('ATSP', 'uniform', 200): '../weights/atsp/atsp200.pt',
+ ('ATSP', 'uniform', 500): '../weights/atsp/atsp500.pt'}
 
 TEST_PATH_DICT = {
-    ("ATSP", "uniform", 50): "../data/test/ATSP/atsp50_uniform_lkh_1000_1.55448.txt",
-    ("ATSP", "uniform", 100): "../data/test/ATSP/atsp100_uniform_lkh_1000_1.56604.txt",
-    ("ATSP", "uniform", 200): "../data/test/ATSP/atsp200_uniform_lkh_1000_1.56472.txt",
-    ("ATSP", "uniform", 500): "../data/test/ATSP/atsp500_uniform_lkh_1000_1.57345.txt",
+    ("ATSP", "uniform", 50): "../data/test/atsp/atsp50_uniform_lkh_1000_1.5545.txt",
+    ("ATSP", "uniform", 100): "../data/test/atsp/atsp100_uniform_lkh_1000_1.5660.txt",
+    ("ATSP", "uniform", 200): "../data/test/atsp/atsp200_uniform_lkh_1000_1.5647.txt",
+    ("ATSP", "uniform", 500): "../data/test/atsp/atsp500_uniform_lkh_1000_1.5734.txt",
 }
 
 NUM_INSTANCES_DICT = {
@@ -71,7 +71,7 @@ model_params = {
     "ms_hidden_dim": 16,
     "ms_layer1_init": (1/2)**(1/2),
     "ms_layer2_init": (1/16)**(1/2),
-    "eval_type": "softmax"
+    "eval_type": "argmax",
 }
 
 tester_params = {
@@ -111,6 +111,7 @@ def main():
 def _print_config():
     print("[Test Config] Dataset:", TEST_DATA)
     print("[Test Config] Instances:", tester_params['num_instances'])
+    print("[Test Config] Decoding:", model_params["eval_type"])
     print("[Test Config] N_Aug:", NUM_AUG)
     print("[Test Config] 2-OPT:", USE_TWO_OPT)
     print("[Test Config] Weight:", WEIGHT_DICT[TEST_DATA])

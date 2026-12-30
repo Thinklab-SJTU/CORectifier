@@ -6,3 +6,4 @@ pytz
 tqdm
 lkh
 tsplib95
+huggingface-hub==0.30.2

@@ -32,14 +32,14 @@ NODES_NUM = TEST_DATA[-1]
 NUM_AUG = 16
 USE_TWO_OPT = True
 
-WEIGHT_DICT = {('TSP', 'uniform', 50): '../weights/tsp50.pt',
- ('TSP', 'uniform', 100): '../weights/tsp100.pt',
- ('TSP', 'uniform', 500): '../weights/tsp500.pt'}
+WEIGHT_DICT = {('TSP', 'uniform', 50): '../weights/tsp/tsp50.pt',
+ ('TSP', 'uniform', 100): '../weights/tsp/tsp100.pt',
+ ('TSP', 'uniform', 500): '../weights/tsp/tsp500.pt'}
 
 TEST_PATH_LIST = []
 TEST_NODE_CNT_LIST = []
-for file in sorted(os.listdir("../data/test/TSPLIB")):
-    test_txt = os.path.join("../data/test/TSPLIB", file)
+for file in sorted(os.listdir("../data/test/tsp/tsplib")):
+    test_txt = os.path.join("../data/test/tsp/tsplib", file)
     TEST_PATH_LIST.append(test_txt)
 
     pattern = r"[a-zA-Z]+\d+"

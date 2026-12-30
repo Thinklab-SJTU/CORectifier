@@ -51,7 +51,7 @@ class CVRPTester:
         # Restore
         model_load = tester_params["model_load"]
         checkpoint = torch.load(model_load, map_location=device)
-        self.model.load_state_dict(checkpoint["model_state_dict"])
+        self.model.load_state_dict(checkpoint.get("model_state_dict", checkpoint))
 
         # utility
         self.time_estimator = TimeEstimator()

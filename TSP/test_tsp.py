@@ -31,14 +31,14 @@ NODES_NUM = TEST_DATA[-1]
 NUM_AUG = 16
 USE_TWO_OPT = True
 
-WEIGHT_DICT = {('TSP', 'uniform', 50): '../weights/tsp50.pt',
- ('TSP', 'uniform', 100): '../weights/tsp100.pt',
- ('TSP', 'uniform', 500): '../weights/tsp500.pt'}
+WEIGHT_DICT = {('TSP', 'uniform', 50): '../weights/tsp/tsp50.pt',
+ ('TSP', 'uniform', 100): '../weights/tsp/tsp100.pt',
+ ('TSP', 'uniform', 500): '../weights/tsp/tsp500.pt'}
 
 TEST_PATH_DICT = {
-    ("TSP", "uniform", 50): "../data/test/TSP/tsp50_concorde_5.68759.txt",
-    ("TSP", "uniform", 100): "../data/test/TSP/tsp100_concorde_7.75585.txt",
-    ("TSP", "uniform", 500): "../data/test/TSP/tsp500_concorde_16.54581.txt",
+    ("TSP", "uniform", 50): "../data/test/tsp/tsp50_concorde_5.688.txt",
+    ("TSP", "uniform", 100): "../data/test/tsp/tsp100_concorde_7.756.txt",
+    ("TSP", "uniform", 500): "../data/test/tsp/tsp500_concorde_16.546.txt",
     }
 
 NUM_INSTANCES_DICT = {

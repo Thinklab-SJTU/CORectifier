@@ -11,11 +11,17 @@
 /weights/*
 !/weights/.gitkeep
 /weights.tar.gz
+/corectifier_weights.tar.gz
+
+# Tasks outside the routing release.
+/KP/
+/PCTSP/
 
 # Training outputs, Python caches and native builds.
 **/result/
-/PCTSP/outputs/
-/PCTSP/logs/
+/results/
+/audit/
+/*.pdf
 /ATSP/utils/libtsp.so
 /CVRP/utils/c_local_search/*.so
 core

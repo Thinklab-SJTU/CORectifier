@@ -1,7 +1,5 @@
 from ctypes import CDLL, c_int, c_double, byref
 import numpy as np
-import tsplib95
-import lkh
 import torch as th
 from ml4co_kit import *
 from typing import Union
@@ -21,7 +19,10 @@ class BaseSolver:
         self.scaler = scaler
 
     def _make_problem(self, dist):
-        return (c_double * (self.n * self.n))(*dist.reshape(self.n * self.n).tolist())
+        if isinstance(dist, th.Tensor):
+            dist = dist.detach().cpu().numpy()
+        values = np.ascontiguousarray(dist, dtype=np.float64).reshape(self.n * self.n)
+        return np.ctypeslib.as_ctypes(values)
 
     def get_cost(self):
         return self.cost.value
@@ -63,6 +64,8 @@ class BaseSolver:
         self.path = np.random.permutation(self.n).tolist()
 
     def solve_lkh(self, dist, runs=1, max_trials=1000):
+        import lkh
+        import tsplib95
         import warnings
         from copy import deepcopy
         warnings.filterwarnings('ignore')

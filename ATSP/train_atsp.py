@@ -32,10 +32,10 @@ TRAIN_FOLDER_DICT = {
 }
 
 VAL_PATH_DICT = {
-    ("ATSP", "uniform", 50): "../data/test/ATSP/atsp50_uniform_lkh_1000_1.55448.txt",
-    ("ATSP", "uniform", 100): "../data/test/ATSP/atsp100_uniform_lkh_1000_1.56604.txt",
-    ("ATSP", "uniform", 200): "../data/test/ATSP/atsp200_uniform_lkh_1000_1.56472.txt",
-    ("ATSP", "uniform", 500): "../data/test/ATSP/atsp500_uniform_lkh_1000_1.57345.txt",
+    ("ATSP", "uniform", 50): "../data/test/atsp/atsp50_uniform_lkh_1000_1.5545.txt",
+    ("ATSP", "uniform", 100): "../data/test/atsp/atsp100_uniform_lkh_1000_1.5660.txt",
+    ("ATSP", "uniform", 200): "../data/test/atsp/atsp200_uniform_lkh_1000_1.5647.txt",
+    ("ATSP", "uniform", 500): "../data/test/atsp/atsp500_uniform_lkh_1000_1.5734.txt",
 }
 
 ##########################################################################################
@@ -61,10 +61,10 @@ warnings.filterwarnings("ignore")
 ##########################################################################################
 # parameters
 
-WEIGHT_DICT = {('ATSP', 'uniform', 50): '../weights/atsp50.pt',
- ('ATSP', 'uniform', 100): '../weights/atsp100.pt',
- ('ATSP', 'uniform', 200): '../weights/atsp200.pt',
- ('ATSP', 'uniform', 500): '../weights/atsp500.pt'}
+WEIGHT_DICT = {('ATSP', 'uniform', 50): '../weights/atsp/atsp50.pt',
+ ('ATSP', 'uniform', 100): '../weights/atsp/atsp100.pt',
+ ('ATSP', 'uniform', 200): '../weights/atsp/atsp200.pt',
+ ('ATSP', 'uniform', 500): '../weights/atsp/atsp500.pt'}
 
 env_params = {
     "max_scale": NODES_NUM + 1,
