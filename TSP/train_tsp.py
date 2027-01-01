@@ -27,9 +27,9 @@ TRAIN_FOLDER_DICT = {
 }
 
 VAL_PATH_DICT = {
-    ("TSP", "uniform", 50): "../data/test/tsp/tsp50_concorde_5.688.txt",
-    ("TSP", "uniform", 100): "../data/test/tsp/tsp100_concorde_7.756.txt",
-    ("TSP", "uniform", 500): "../data/test/tsp/tsp500_concorde_16.546.txt",
+    ("TSP", "uniform", 50): "../data/val/tsp/tsp50_val.txt",
+    ("TSP", "uniform", 100): "../data/val/tsp/tsp100_val.txt",
+    ("TSP", "uniform", 500): "../data/val/tsp/tsp500_val.txt",
 }
 
 ##########################################################################################

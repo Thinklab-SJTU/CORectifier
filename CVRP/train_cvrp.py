@@ -30,10 +30,10 @@ TRAIN_FOLDER_DICT = {
 }
 
 VAL_PATH_DICT = {
-    ("CVRP", "uniform", 50): "../data/test/cvrp/cvrp50_hgs-1s_10.366.txt",
-    ("CVRP", "uniform", 100): "../data/test/cvrp/cvrp100_hgs-20s_15.563.txt",
-    ("CVRP", "uniform", 200): "../data/test/cvrp/cvrp200_hgs-60s_19.630.txt",
-    ("CVRP", "uniform", 500): "../data/test/cvrp/cvrp500_hgs-360s_37.154.txt",
+    ("CVRP", "uniform", 50): "../data/val/cvrp/cvrp50_val.txt",
+    ("CVRP", "uniform", 100): "../data/val/cvrp/cvrp100_val.txt",
+    ("CVRP", "uniform", 200): "../data/val/cvrp/cvrp200_val.txt",
+    ("CVRP", "uniform", 500): "../data/val/cvrp/cvrp500_val.txt",
 }
 
 

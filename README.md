@@ -77,6 +77,18 @@ These scripts enumerate `data/test/tsp/tsplib/` and `data/test/cvrp/cvrplib/`. T
 
 ## 🏋️ Train
 
+Before training, prepare an independent validation set for the selected task and size. You can use [ML4CO-Kit](https://github.com/Thinklab-SJTU/ML4CO-Kit) to generate fresh instances from the same distribution as the training data. Include reference solutions in the ML4CO-Kit text format and keep the validation instances separate from both training and test data.
+
+The paths in `VAL_PATH_DICT` are placeholders. Save your file at the corresponding path below or update the entry to point to your own file. The paths shown here are relative to the repository root.
+
+| Task | Example validation file |
+| --- | --- |
+| TSP | `data/val/tsp/tsp50_val.txt` |
+| ATSP | `data/val/atsp/atsp50_val.txt` |
+| CVRP | `data/val/cvrp/cvrp50_val.txt` |
+
+Replace `50` with the selected `NODES_NUM`. Each script validates on one instance by default. Set `trainer_params['val_num']` to evaluate more instances.
+
 ```bash
 python TSP/train_tsp.py
 python ATSP/train_atsp.py
@@ -108,8 +120,6 @@ Download the labeled shards for the selected scale from the training split. Plac
 3. **Continue with RRL.** Load the warm-up's final checkpoint, disable the IL flag and restore the selected scale's RRL budget. After RRL finishes, use its final checkpoint to initialize the next scale.
 
 Public weights initialize the model with a fresh optimizer. When loading a full local training checkpoint, ATSP defaults to `only_weight=True` and TSP/CVRP also restore optimizer state. Check the learning rate at the start of each stage. All three tasks use Adam with `weight_decay=1e-6`. Training POMO size is `min(size, 200)`.
-
-The original training scripts point `VAL_PATH_DICT` to test files for monitoring. For new training runs, set it to an independent validation split before selecting checkpoints.
 
 ## 🎛️ Rectifier knobs
 

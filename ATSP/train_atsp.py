@@ -32,10 +32,10 @@ TRAIN_FOLDER_DICT = {
 }
 
 VAL_PATH_DICT = {
-    ("ATSP", "uniform", 50): "../data/test/atsp/atsp50_uniform_lkh_1000_1.5545.txt",
-    ("ATSP", "uniform", 100): "../data/test/atsp/atsp100_uniform_lkh_1000_1.5660.txt",
-    ("ATSP", "uniform", 200): "../data/test/atsp/atsp200_uniform_lkh_1000_1.5647.txt",
-    ("ATSP", "uniform", 500): "../data/test/atsp/atsp500_uniform_lkh_1000_1.5734.txt",
+    ("ATSP", "uniform", 50): "../data/val/atsp/atsp50_val.txt",
+    ("ATSP", "uniform", 100): "../data/val/atsp/atsp100_val.txt",
+    ("ATSP", "uniform", 200): "../data/val/atsp/atsp200_val.txt",
+    ("ATSP", "uniform", 500): "../data/val/atsp/atsp500_val.txt",
 }
 
 ##########################################################################################
